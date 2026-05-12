@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
+/>
+
+<title>Micheladas Rockeritos</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet"
+/>
+
+<style>
+
+:root{
+    --bg:#020617;
+    --card:#0f172a;
+    --border:#1e293b;
+    --red:#ef4444;
+    --green:#10b981;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Lexend',sans-serif;
+    -webkit-tap-highlight-color:transparent;
+    -webkit-touch-callout:none;
+}
+
+html{
+    height:100%;
+    overflow:hidden;
+    background:var(--bg);
+    touch-action:manipulation;
+}
+
+body{
+    height:100%;
+    overflow:hidden;
+    background:var(--bg);
+    color:white;
+    position:fixed;
+    inset:0;
+    overscroll-behavior:none;
+    -webkit-user-select:none;
+    user-select:none;
+}
+
+input,
+textarea,
+select{
+    -webkit-user-select:text;
+    user-select:text;
+    font-size:16px;
+}
+
+button{
+    cursor:pointer;
+}
+
+.app{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+.header{
+    flex-shrink:0;
+    padding:18px;
+    background:rgba(2,6,23,.95);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    z-index:50;
+}
+
+.header-title{
+    font-size:26px;
+    font-weight:800;
+    color:var(--red);
+    line-height:1;
+}
+
+.header-title span{
+    color:white;
+    font-weight:300;
+}
+
+.header-date{
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:#64748b;
+    margin-top:6px;
+}
+
+.content{
+    flex:1;
+    overflow-y:auto;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:120px;
+}
+
+.content::-webkit-scrollbar{
+    display:none;
+}
+
+.tab{
+    display:none;
+    animation:fade .2s ease;
+}
+
+.tab.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(5px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card{
+    background:rgba(15,23,42,.95);
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:18px;
+}
+
+.grid-products{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.product-btn{
+    background:#0f172a;
+    border:1px solid #1e293b;
+    border-radius:28px;
+    padding:16px;
+    text-align:left;
+    transition:.15s;
+}
+
+.product-btn:active{
+    transform:scale(.96);
+}
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:88px;
+    background:rgba(2,6,23,.98);
+    border-top:1px solid var(--border);
+    display:flex;
+    z-index:100;
+    padding-bottom:env(safe-area-inset-bottom);
+}
+
+.nav-btn{
+    flex:1;
+    border:none;
+    background:none;
+    color:#94a3b8;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:6px;
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+}
+
+.nav-btn.active{
+    color:var(--red);
+    border-top:3px solid var(--red);
+    background:rgba(239,68,68,.08);
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.88);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    padding:20px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:400px;
+    background:#0f172a;
+    border:1px solid #1e293b;
+    border-radius:32px;
+    padding:22px;
+}
+
+.input{
+    width:100%;
+    border:none;
+    outline:none;
+    background:#1e293b;
+    color:white;
+    border-radius:20px;
+    padding:16px;
+    margin-top:10px;
+}
+
+.primary-btn{
+    width:100%;
+    border:none;
+    border-radius:22px;
+    padding:16px;
+    background:var(--red);
+    color:white;
+    font-weight:800;
+    margin-top:14px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.secondary-btn{
+    width:100%;
+    border:none;
+    border-radius:22px;
+    padding:16px;
+    background:#1e293b;
+    color:white;
+    font-weight:800;
+    margin-top:10px;
+    text-transform:uppercase;
+}
+
+.ticket{
+    background:white;
+    color:black;
+    border-radius:8px;
+    width:100%;
+    max-width:350px;
+    padding:20px;
+    font-family:monospace;
+}
+
+.small{
+    font-size:11px;
+    color:#64748b;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+.section-title{
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:18px;
+}
+
+.list-space{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.pill{
+    background:#1e293b;
+    border-radius:20px;
+    padding:6px 12px;
+    font-size:12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="row">
+
+        <div>
+
+            <div class="header-title">
+                MICHELADAS
+                <span>ROCKERITOS</span>
+            </div>
+
+            <div
+            id="date-now"
+            class="header-date"
+            ></div>
+
+        </div>
+
+        <button
+        onclick="shareMenuWhatsApp()"
+        style="
+        background:rgba(16,185,129,.15);
+        border:1px solid rgba(16,185,129,.2);
+        color:#10b981;
+        border-radius:20px;
+        padding:12px 16px;
+        font-size:10px;
+        font-weight:800;
+        text-transform:uppercase;
+        letter-spacing:1px;
+        "
+        >
+
+            <i class="fab fa-whatsapp"></i>
+
+            Menú
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- CONTENT -->
+
+<div class="content">
+
+<!-- VENTAS -->
+
+<div id="tab-ventas" class="tab active">
+
+    <div style="padding:18px;">
+
+        <div class="card">
+
+            <div class="small">
+                WhatsApp Cliente
+            </div>
+
+            <input
+            type="tel"
+            id="client-number"
+            class="input"
+            placeholder="5215512345678"
+            >
+
+        </div>
+
+        <div
+        id="menu-render"
+        style="margin-top:20px;"
+        ></div>
+
+        <!-- PEDIDO -->
+
+        <div class="card" style="margin-top:20px;">
+
+            <div class="row">
+
+                <h2 style="font-size:22px;font-weight:800;">
+                    Pedido
+                </h2>
+
+                <button
+                onclick="clearOrder()"
+                class="pill"
+                style="border:none;color:white;"
+                >
+                    Vaciar
+                </button>
+
+            </div>
+
+            <div
+            id="order-list"
+            class="list-space"
+            style="margin-top:16px;max-height:260px;overflow:auto;"
+            >
+
+                <div style="text-align:center;color:#64748b;padding:25px 0;">
+                    Selecciona productos...
+                </div>
+
+            </div>
+
+            <!-- TOTAL -->
+
+            <div
+            style="
+            margin-top:18px;
+            border-top:1px solid #1e293b;
+            padding-top:18px;
+            "
+            >
+
+                <div class="small">
+                    Total
+                </div>
+
+                <div
+                id="order-total"
+                style="
+                font-size:52px;
+                font-weight:800;
+                margin-top:6px;
+                "
+                >
+                    $0
+                </div>
+
+                <div style="margin-top:18px;">
+
+                    <div class="small">
+                        Pago Cliente
+                    </div>
+
+                    <input
+                    type="number"
+                    id="cash-input"
+                    class="input"
+                    placeholder="$0"
+                    >
+
+                </div>
+
+                <div
+                class="row"
+                style="margin-top:14px;"
+                >
+
+                    <span style="color:#94a3b8;">
+                        Cambio
+                    </span>
+
+                    <span
+                    id="change-result"
+                    style="
+                    font-size:32px;
+                    font-weight:800;
+                    color:#10b981;
+                    "
+                    >
+                        $0
+                    </span>
+
+                </div>
+
+                <button
+                onclick="processOrder()"
+                class="primary-btn"
+                >
+                    Cobrar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- STOCK -->
+
+<div id="tab-stock" class="tab">
+
+    <div style="padding:18px;">
+
+        <div class="section-title">
+            Inventario
+        </div>
+
+        <div
+        id="stock-render"
+        class="list-space"
+        ></div>
+
+        <!-- NUEVA CERVEZA -->
+
+        <div class="card" style="margin-top:20px;">
+
+            <div class="small">
+                Nueva cerveza
+            </div>
+
+            <div
+            style="
+            display:flex;
+            gap:10px;
+            margin-top:10px;
+            "
+            >
+
+                <input
+                type="text"
+                id="new-beer"
+                class="input"
+                placeholder="Corona..."
+                style="margin-top:0;"
+                >
+
+                <button
+                onclick="addBeer()"
+                style="
+                min-width:60px;
+                border:none;
+                background:#ef4444;
+                color:white;
+                border-radius:20px;
+                font-size:20px;
+                "
+                >
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- ESCARCHADOS -->
+
+        <div class="card" style="margin-top:20px;">
+
+            <div class="small">
+                Escarchados
+            </div>
+
+            <div
+            style="
+            display:flex;
+            gap:10px;
+            margin-top:10px;
+            "
+            >
+
+                <input
+                type="text"
+                id="new-rim"
+                class="input"
+                placeholder="Miguelito..."
+                style="margin-top:0;"
+                >
+
+                <button
+                onclick="addRim()"
+                style="
+                min-width:60px;
+                border:none;
+                background:#ef4444;
+                color:white;
+                border-radius:20px;
+                font-size:20px;
+                "
+                >
+                    +
+                </button>
+
+            </div>
+
+            <div
+            id="rims-render"
+            class="list-space"
+            style="margin-top:16px;"
+            ></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MENU -->
+
+<div id="tab-menu" class="tab">
+
+    <div style="padding:18px;">
+
+        <div class="section-title">
+            Configurar Menú
+        </div>
+
+        <!-- CATEGORIAS -->
+
+        <div class="card">
+
+            <div class="small">
+                Categorías
+            </div>
+
+            <div
+            style="
+            display:flex;
+            gap:10px;
+            margin-top:10px;
+            "
+            >
+
+                <input
+                type="text"
+                id="new-category"
+                class="input"
+                placeholder="Nueva categoría..."
+                style="margin-top:0;"
+                >
+
+                <button
+                onclick="addCategory()"
+                style="
+                min-width:60px;
+                border:none;
+                background:#ef4444;
+                color:white;
+                border-radius:20px;
+                font-size:20px;
+                "
+                >
+                    +
+                </button>
+
+            </div>
+
+            <div
+            id="categories-render"
+            class="list-space"
+            style="margin-top:16px;"
+            ></div>
+
+        </div>
+
+        <!-- PRODUCTO -->
+
+        <div class="card" style="margin-top:20px;">
+
+            <div class="small">
+                Nuevo producto
+            </div>
+
+            <input
+            type="text"
+            id="product-name"
+            class="input"
+            placeholder="Nombre"
+            >
+
+            <input
+            type="number"
+            id="product-price"
+            class="input"
+            placeholder="Precio"
+            >
+
+            <select
+            id="product-category"
+            class="input"
+            ></select>
+
+            <button
+            onclick="addProduct()"
+            class="primary-btn"
+            >
+                Guardar producto
+            </button>
+
+        </div>
+
+        <!-- PRODUCTOS -->
+
+        <div
+        id="products-render"
+        class="list-space"
+        style="margin-top:20px;"
+        ></div>
+
+    </div>
+
+</div>
+
+<!-- CORTE -->
+
+<div id="tab-corte" class="tab">
+
+    <div style="padding:18px;">
+
+        <div class="section-title" style="color:#10b981;">
+            Corte del Día
+        </div>
+
+        <div class="card">
+
+            <div class="small">
+                WhatsApp Corte
+            </div>
+
+            <input
+            type="tel"
+            id="report-number"
+            class="input"
+            placeholder="5215512345678"
+            >
+
+        </div>
+
+        <!-- TOTAL -->
+
+        <div class="card" style="margin-top:20px;">
+
+            <div class="small" style="text-align:center;">
+                Venta Total
+            </div>
+
+            <div
+            id="corte-total"
+            style="
+            font-size:64px;
+            font-weight:800;
+            text-align:center;
+            margin-top:10px;
+            "
+            >
+                $0
+            </div>
+
+            <div
+            style="
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:12px;
+            margin-top:20px;
+            "
+            >
+
+                <div
+                style="
+                background:#1e293b;
+                border-radius:22px;
+                padding:18px;
+                text-align:center;
+                "
+                >
+
+                    <div class="small">
+                        Tickets
+                    </div>
+
+                    <div
+                    id="tickets-count"
+                    style="
+                    font-size:34px;
+                    font-weight:800;
+                    margin-top:8px;
+                    "
+                    >
+                        0
+                    </div>
+
+                </div>
+
+                <div
+                style="
+                background:#1e293b;
+                border-radius:22px;
+                padding:18px;
+                text-align:center;
+                "
+                >
+
+                    <div class="small">
+                        Promedio
+                    </div>
+
+                    <div
+                    id="average-ticket"
+                    style="
+                    font-size:34px;
+                    font-weight:800;
+                    margin-top:8px;
+                    color:#10b981;
+                    "
+                    >
+                        $0
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- HISTORIAL -->
+
+        <div class="card" style="margin-top:20px;">
+
+            <div class="small">
+                Historial Ventas
+            </div>
+
+            <div
+            id="sales-render"
+            class="list-space"
+            style="margin-top:18px;"
+            ></div>
+
+        </div>
+
+        <!-- BOTONES -->
+
+        <div
+        style="
+        display:flex;
+        gap:10px;
+        margin-top:20px;
+        "
+        >
+
+            <button
+            onclick="shareReportWhatsApp()"
+            class="primary-btn"
+            style="
+            margin-top:0;
+            background:#10b981;
+            "
+            >
+                WhatsApp
+            </button>
+
+            <button
+            onclick="resetSales()"
+            style="
+            min-width:70px;
+            border:none;
+            background:#ef4444;
+            color:white;
+            border-radius:22px;
+            font-size:22px;
+            "
+            >
+                <i class="fas fa-trash"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- NAV -->
+
+<div class="bottom-nav">
+
+    <button
+    id="nav-ventas"
+    class="nav-btn active"
+    onclick="showTab('ventas')"
+    >
+
+        <i class="fas fa-cash-register" style="font-size:20px;"></i>
+
+        POS
+
+    </button>
+
+    <button
+    id="nav-stock"
+    class="nav-btn"
+    onclick="showTab('stock')"
+    >
+
+        <i class="fas fa-box" style="font-size:20px;"></i>
+
+        Stock
+
+    </button>
+
+    <button
+    id="nav-menu"
+    class="nav-btn"
+    onclick="showTab('menu')"
+    >
+
+        <i class="fas fa-utensils" style="font-size:20px;"></i>
+
+        Menú
+
+    </button>
+
+    <button
+    id="nav-corte"
+    class="nav-btn"
+    onclick="showTab('corte')"
+    >
+
+        <i class="fas fa-chart-line" style="font-size:20px;"></i>
+
+        Corte
+
+    </button>
+
+</div>
+
+</div>
+
+<!-- MODAL MICHELADA -->
+
+<div id="beer-modal" class="modal">
+
+    <div class="modal-box">
+
+        <div
+        style="
+        font-size:24px;
+        font-weight:800;
+        margin-bottom:20px;
+        "
+        >
+            Configurar Michelada
+        </div>
+
+        <div class="small">
+            Cerveza
+        </div>
+
+        <select
+        id="beer-select"
+        class="input"
+        ></select>
+
+        <div
+        class="small"
+        style="margin-top:16px;"
+        >
+            Escarchado
+        </div>
+
+        <select
+        id="rim-select"
+        class="input"
+        ></select>
+
+        <button
+        onclick="confirmMichelada()"
+        class="primary-btn"
+        >
+            Agregar
+        </button>
+
+        <button
+        onclick="closeBeerModal()"
+        class="secondary-btn"
+        >
+            Cancelar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MODAL TICKET -->
+
+<div id="ticket-modal" class="modal">
+
+    <div class="ticket">
+
+        <div
+        style="
+        text-align:center;
+        border-bottom:1px dashed black;
+        padding-bottom:12px;
+        margin-bottom:12px;
+        "
+        >
+
+            <div
+            style="
+            font-size:24px;
+            font-weight:800;
+            "
+            >
+                MICHELADAS ROCKERITOS
+            </div>
+
+            <div
+            id="ticket-date"
+            style="
+            font-size:10px;
+            margin-top:6px;
+            "
+            ></div>
+
+        </div>
+
+        <div
+        id="ticket-items"
+        style="
+        display:flex;
+        flex-direction:column;
+        gap:8px;
+        font-size:12px;
+        "
+        ></div>
+
+        <div
+        style="
+        border-top:1px dashed black;
+        margin-top:14px;
+        padding-top:14px;
+        "
+        >
+
+            <div class="row">
+
+                <span style="font-weight:800;font-size:20px;">
+                    TOTAL
+                </span>
+
+                <span
+                id="ticket-total"
+                style="font-weight:800;font-size:20px;"
+                ></span>
+
+            </div>
+
+            <div class="row" style="margin-top:8px;">
+
+                <span>PAGÓ</span>
+
+                <span id="ticket-paid"></span>
+
+            </div>
+
+            <div class="row" style="margin-top:6px;">
+
+                <span>CAMBIO</span>
+
+                <span id="ticket-change"></span>
+
+            </div>
+
+        </div>
+
+        <button
+        id="ticket-whatsapp"
+        style="
+        width:100%;
+        border:none;
+        background:#10b981;
+        color:white;
+        padding:16px;
+        border-radius:18px;
+        margin-top:18px;
+        font-weight:800;
+        "
+        >
+            WhatsApp
+        </button>
+
+        <button
+        onclick="closeTicketModal()"
+        style="
+        width:100%;
+        border:none;
+        background:black;
+        color:white;
+        padding:16px;
+        border-radius:18px;
+        margin-top:10px;
+        font-weight:800;
+        "
+        >
+            Cerrar
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener(
+'touchmove',
+function(e){
+
+    if(e.scale !== 1){
+        e.preventDefault();
+    }
+
+},
+{ passive:false }
+);
+
+let currentMichelada = null;
+
+let state = {
+
+    beers:
+    JSON.parse(localStorage.getItem('rockeritos_beers')) || [
+
+        {
+            name:'Corona',
+            stock:24
+        },
+
+        {
+            name:'Victoria',
+            stock:16
+        }
+
+    ],
+
+    rims:
+    JSON.parse(localStorage.getItem('rockeritos_rims')) || [
+
+        'Tajín',
+        'Miguelito',
+        'Chamoy'
+    ],
+
+    categories:
+    JSON.parse(localStorage.getItem('rockeritos_categories')) || [
+
+        'Micheladas',
+        'Tacos',
+        'Papas'
+    ],
+
+    products:
+    JSON.parse(localStorage.getItem('rockeritos_products')) || [
+
+        {
+            id:1,
+            name:'Michelada Clásica',
+            price:85,
+            category:'Micheladas'
+        },
+
+        {
+            id:2,
+            name:'Tacos Pastor',
+            price:65,
+            category:'Tacos'
+        },
+
+        {
+            id:3,
+            name:'Papas Gajo',
+            price:70,
+            category:'Papas'
+        }
+
+    ],
+
+    order:[],
+
+    sales:
+    JSON.parse(localStorage.getItem('rockeritos_sales')) || []
+
+};
+
+function saveAll(){
+
+    localStorage.setItem(
+        'rockeritos_beers',
+        JSON.stringify(state.beers)
+    );
+
+    localStorage.setItem(
+        'rockeritos_rims',
+        JSON.stringify(state.rims)
+    );
+
+    localStorage.setItem(
+        'rockeritos_categories',
+        JSON.stringify(state.categories)
+    );
+
+    localStorage.setItem(
+        'rockeritos_products',
+        JSON.stringify(state.products)
+    );
+
+    localStorage.setItem(
+        'rockeritos_sales',
+        JSON.stringify(state.sales)
+    );
+
+}
+
+function showTab(tab){
+
+    document
+    .querySelectorAll('.tab')
+    .forEach(t=>t.classList.remove('active'));
+
+    document
+    .querySelectorAll('.nav-btn')
+    .forEach(b=>b.classList.remove('active'));
+
+    document
+    .getElementById(`tab-${tab}`)
+    .classList.add('active');
+
+    document
+    .getElementById(`nav-${tab}`)
+    .classList.add('active');
+
+    renderAll();
+
+}
+
+function renderAll(){
+
+    renderMenu();
+
+    renderStock();
+
+    renderRims();
+
+    renderCategories();
+
+    renderCategorySelect();
+
+    renderProducts();
+
+    renderSales();
+
+}
+
+function renderMenu(){
+
+    const container =
+    document.getElementById('menu-render');
+
+    container.innerHTML =
+    state.categories.map(category=>{
+
+        const products =
+        state.products.filter(
+            p=>p.category===category
+        );
+
+        if(products.length===0){
+            return '';
+        }
+
+        return `
+
+        <div style="margin-top:22px;">
+
+            <div
+            style="
+            color:#ef4444;
+            font-weight:800;
+            text-transform:uppercase;
+            letter-spacing:2px;
+            margin-bottom:12px;
+            "
+            >
+                ${category}
+            </div>
+
+            <div class="grid-products">
+
+                ${products.map(product=>`
+
+                <button
+                onclick="selectProduct(${product.id})"
+                class="product-btn"
+                >
+
+                    <div class="row">
+
+                        <div
+                        style="
+                        width:44px;
+                        height:44px;
+                        border-radius:50%;
+                        background:#1e293b;
+                        display:flex;
+                        justify-content:center;
+                        align-items:center;
+                        "
+                        >
+
+                            <i class="${
+                                category==='Micheladas'
+                                ? 'fas fa-beer'
+                                : 'fas fa-utensils'
+                            }"></i>
+
+                        </div>
+
+                        <div
+                        style="
+                        color:#10b981;
+                        font-weight:800;
+                        "
+                        >
+                            $${product.price}
+                        </div>
+
+                    </div>
+
+                    <div
+                    style="
+                    margin-top:14px;
+                    font-size:13px;
+                    font-weight:700;
+                    text-transform:uppercase;
+                    "
+                    >
+                        ${product.name}
+                    </div>
+
+                </button>
+
+                `).join('')}
+
+            </div>
+
+        </div>
+
+        `;
+
+    }).join('');
+
+}
+
+function selectProduct(id){
+
+    const product =
+    state.products.find(
+        p=>p.id===id
+    );
+
+    if(product.category==='Micheladas'){
+
+        currentMichelada = product;
+
+        openBeerModal();
+
+        return;
+
+    }
+
+    state.order.push(product);
+
+    renderOrder();
+
+}
+
+function openBeerModal(){
+
+    document
+    .getElementById('beer-modal')
+    .classList.add('active');
+
+    document
+    .getElementById('beer-select')
+    .innerHTML =
+    state.beers.map(beer=>`
+
+    <option value="${beer.name}">
+        ${beer.name}
+    </option>
+
+    `).join('');
+
+    document
+    .getElementById('rim-select')
+    .innerHTML =
+    state.rims.map(rim=>`
+
+    <option value="${rim}">
+        ${rim}
+    </option>
+
+    `).join('');
+
+}
+
+function closeBeerModal(){
+
+    document
+    .getElementById('beer-modal')
+    .classList.remove('active');
+
+}
+
+function confirmMichelada(){
+
+    const beer =
+    document
+    .getElementById('beer-select')
+    .value;
+
+    const rim =
+    document
+    .getElementById('rim-select')
+    .value;
+
+    const beerObj =
+    state.beers.find(
+        b=>b.name===beer
+    );
+
+    if(beerObj.stock<=0){
+
+        toast('Sin stock');
+
+        return;
+
+    }
+
+    state.order.push({
+
+        ...currentMichelada,
+
+        beer,
+        rim
+
+    });
+
+    closeBeerModal();
+
+    renderOrder();
+
+}
+
+function renderOrder(){
+
+    const list =
+    document.getElementById('order-list');
+
+    if(state.order.length===0){
+
+        list.innerHTML=`
+        <div style="text-align:center;color:#64748b;padding:25px 0;">
+            Selecciona productos...
+        </div>
+        `;
+
+        document
+        .getElementById('order-total')
+        .innerText='$0';
+
+        return;
+
+    }
+
+    list.innerHTML =
+    state.order.map((item,index)=>`
+
+    <div
+    style="
+    background:#1e293b;
+    border-radius:22px;
+    padding:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    "
+    >
+
+        <div>
+
+            <div
+            style="
+            font-size:12px;
+            font-weight:700;
+            text-transform:uppercase;
+            "
+            >
+                ${item.name}
+            </div>
+
+            ${
+                item.beer
+                ? `
+                <div
+                style="
+                color:#10b981;
+                font-size:10px;
+                margin-top:4px;
+                "
+                >
+                    ${item.beer} • ${item.rim}
+                </div>
+                `
+                : ''
+            }
+
+        </div>
+
+        <div
+        style="
+        display:flex;
+        align-items:center;
+        gap:14px;
+        "
+        >
+
+            <span style="font-weight:800;">
+                $${item.price}
+            </span>
+
+            <button
+            onclick="removeOrderItem(${index})"
+            style="
+            border:none;
+            background:none;
+            color:#ef4444;
+            font-size:18px;
+            "
+            >
+                <i class="fas fa-trash"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    `).join('');
+
+    const total =
+    state.order.reduce(
+        (a,b)=>a+b.price,
+        0
+    );
+
+    document
+    .getElementById('order-total')
+    .innerText=`$${total}`;
+
+}
+
+function removeOrderItem(index){
+
+    state.order.splice(index,1);
+
+    renderOrder();
+
+}
+
+function clearOrder(){
+
+    state.order=[];
+
+    renderOrder();
+
+    document
+    .getElementById('cash-input')
+    .value='';
+
+    document
+    .getElementById('change-result')
+    .innerText='$0';
+
+}
+
+document
+.getElementById('cash-input')
+.addEventListener('input',()=>{
+
+    const total =
+    state.order.reduce(
+        (a,b)=>a+b.price,
+        0
+    );
+
+    const cash =
+    parseFloat(
+        document.getElementById('cash-input').value
+    ) || 0;
+
+    const change =
+    cash-total;
+
+    document
+    .getElementById('change-result')
+    .innerText=`$${change>0?change:0}`;
+
+});
+
+function processOrder(){
+
+    if(state.order.length===0){
+
+        toast('Pedido vacío');
+
+        return;
+
+    }
+
+    const total =
+    state.order.reduce(
+        (a,b)=>a+b.price,
+        0
+    );
+
+    const paid =
+    parseFloat(
+        document.getElementById('cash-input').value
+    ) || 0;
+
+    if(paid<total){
+
+        toast('Dinero insuficiente');
+
+        return;
+
+    }
+
+    state.order.forEach(item=>{
+
+        if(item.beer){
+
+            const beer =
+            state.beers.find(
+                b=>b.name===item.beer
+            );
+
+            if(beer){
+                beer.stock--;
+            }
+
+        }
+
+    });
+
+    const sale = {
+
+        id:Date.now(),
+
+        items:[...state.order],
+
+        total,
+
+        paid,
+
+        change:paid-total,
+
+        time:new Date().toLocaleTimeString()
+
+    };
+
+    state.sales.push(sale);
+
+    saveAll();
+
+    renderAll();
+
+    showTicket(sale);
+
+    clearOrder();
+
+}
+
+function showTicket(sale){
+
+    document
+    .getElementById('ticket-modal')
+    .classList.add('active');
+
+    document
+    .getElementById('ticket-date')
+    .innerText=
+    new Date().toLocaleString();
+
+    document
+    .getElementById('ticket-total')
+    .innerText=`$${sale.total}`;
+
+    document
+    .getElementById('ticket-paid')
+    .innerText=`$${sale.paid}`;
+
+    document
+    .getElementById('ticket-change')
+    .innerText=`$${sale.change}`;
+
+    document
+    .getElementById('ticket-items')
+    .innerHTML =
+    sale.items.map(item=>`
+
+    <div class="row">
+
+        <div>
+
+            ${item.name}
+
+            ${
+                item.beer
+                ? `
+                <div style="font-size:9px;">
+                    ${item.beer} • ${item.rim}
+                </div>
+                `
+                : ''
+            }
+
+        </div>
+
+        <div>
+            $${item.price}
+        </div>
+
+    </div>
+
+    `).join('');
+
+    document
+    .getElementById('ticket-whatsapp')
+    .onclick=()=>shareTicket(sale);
+
+}
+
+function closeTicketModal(){
+
+    document
+    .getElementById('ticket-modal')
+    .classList.remove('active');
+
+}
+
+function shareMenuWhatsApp(){
+
+    const number =
+    document
+    .getElementById('client-number')
+    .value;
+
+    if(!number){
+
+        toast('Ingresa número');
+
+        return;
+
+    }
+
+    let msg =
+    `🍻 *MICHELADAS ROCKERITOS* 🍻\n\n`;
+
+    state.categories.forEach(cat=>{
+
+        msg += `*${cat.toUpperCase()}*\n`;
+
+        state.products
+        .filter(p=>p.category===cat)
+        .forEach(product=>{
+
+            msg += `• ${product.name} - $${product.price}\n`;
+
+        });
+
+        msg += `\n`;
+
+    });
+
+    openWhats(number,msg);
+
+}
+
+function shareTicket(sale){
+
+    const number =
+    document
+    .getElementById('client-number')
+    .value;
+
+    if(!number){
+
+        toast('Ingresa número');
+
+        return;
+
+    }
+
+    let msg =
+    `🧾 *MICHELADAS ROCKERITOS*\n\n`;
+
+    sale.items.forEach(item=>{
+
+        msg += `• ${item.name}`;
+
+        if(item.beer){
+
+            msg += ` (${item.beer} • ${item.rim})`;
+
+        }
+
+        msg += ` - $${item.price}\n`;
+
+    });
+
+    msg += `\n💵 TOTAL: $${sale.total}`;
+    msg += `\n💰 PAGÓ: $${sale.paid}`;
+    msg += `\n🔁 CAMBIO: $${sale.change}`;
+
+    openWhats(number,msg);
+
+}
+
+function shareReportWhatsApp(){
+
+    const number =
+    document
+    .getElementById('report-number')
+    .value;
+
+    if(!number){
+
+        toast('Ingresa número');
+
+        return;
+
+    }
+
+    let msg =
+    `📊 *CORTE MICHELADAS ROCKERITOS*\n\n`;
+
+    state.sales.forEach((sale,index)=>{
+
+        msg += `🧾 Venta ${index+1}\n`;
+
+        sale.items.forEach(item=>{
+
+            msg += `• ${item.name}`;
+
+            if(item.beer){
+
+                msg += ` (${item.beer} • ${item.rim})`;
+
+            }
+
+            msg += ` - $${item.price}\n`;
+
+        });
+
+        msg += `TOTAL: $${sale.total}\n\n`;
+
+    });
+
+    const total =
+    state.sales.reduce(
+        (a,b)=>a+b.total,
+        0
+    );
+
+    msg += `💵 TOTAL GENERAL: $${total}`;
+
+    openWhats(number,msg);
+
+}
+
+function openWhats(number,message){
+
+    const encoded =
+    encodeURIComponent(message);
+
+    const isiPhone =
+    /iPhone|iPad|iPod/i.test(
+        navigator.userAgent
+    );
+
+    if(isiPhone){
+
+        window.location.href =
+        `https://wa.me/${number}?text=${encoded}`;
+
+    }else{
+
+        window.open(
+            `https://wa.me/${number}?text=${encoded}`,
+            '_blank'
+        );
+
+    }
+
+}
+
+function renderStock(){
+
+    document
+    .getElementById('stock-render')
+    .innerHTML =
+    state.beers.map((beer,index)=>`
+
+    <div class="card">
+
+        <div class="row">
+
+            <div>
+
+                <div
+                style="
+                font-weight:700;
+                text-transform:uppercase;
+                "
+                >
+                    ${beer.name}
+                </div>
+
+                <div class="small" style="margin-top:6px;">
+                    Stock
+                </div>
+
+            </div>
+
+            <div
+            style="
+            display:flex;
+            align-items:center;
+            gap:14px;
+            "
+            >
+
+                <button
+                onclick="changeBeerStock(${index},-1)"
+                style="
+                width:42px;
+                height:42px;
+                border:none;
+                border-radius:50%;
+                background:#1e293b;
+                color:white;
+                font-size:20px;
+                "
+                >
+                    -
+                </button>
+
+                <div
+                style="
+                font-size:30px;
+                font-weight:800;
+                "
+                >
+                    ${beer.stock}
+                </div>
+
+                <button
+                onclick="changeBeerStock(${index},1)"
+                style="
+                width:42px;
+                height:42px;
+                border:none;
+                border-radius:50%;
+                background:#1e293b;
+                color:white;
+                font-size:20px;
+                "
+                >
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    `).join('');
+
+}
+
+function changeBeerStock(index,value){
+
+    state.beers[index].stock =
+    Math.max(
+        0,
+        state.beers[index].stock + value
+    );
+
+    saveAll();
+
+    renderStock();
+
+}
+
+function addBeer(){
+
+    const input =
+    document.getElementById('new-beer');
+
+    if(!input.value.trim()){
+        return;
+    }
+
+    state.beers.push({
+
+        name:input.value.trim(),
+        stock:0
+
+    });
+
+    input.value='';
+
+    saveAll();
+
+    renderStock();
+
+}
+
+function addRim(){
+
+    const input =
+    document.getElementById('new-rim');
+
+    if(!input.value.trim()){
+        return;
+    }
+
+    state.rims.push(
+        input.value.trim()
+    );
+
+    input.value='';
+
+    saveAll();
+
+    renderRims();
+
+}
+
+function renderRims(){
+
+    document
+    .getElementById('rims-render')
+    .innerHTML =
+    state.rims.map((rim,index)=>`
+
+    <div class="row" style="
+    background:#1e293b;
+    border-radius:18px;
+    padding:14px;
+    ">
+
+        <span style="
+        text-transform:uppercase;
+        font-size:13px;
+        font-weight:700;
+        ">
+            ${rim}
+        </span>
+
+        <button
+        onclick="removeRim(${index})"
+        style="
+        border:none;
+        background:none;
+        color:#ef4444;
+        font-size:18px;
+        "
+        >
+            <i class="fas fa-trash"></i>
+        </button>
+
+    </div>
+
+    `).join('');
+
+}
+
+function removeRim(index){
+
+    state.rims.splice(index,1);
+
+    saveAll();
+
+    renderRims();
+
+}
+
+function addCategory(){
+
+    const input =
+    document.getElementById('new-category');
+
+    if(!input.value.trim()){
+        return;
+    }
+
+    state.categories.push(
+        input.value.trim()
+    );
+
+    input.value='';
+
+    saveAll();
+
+    renderAll();
+
+}
+
+function renderCategories(){
+
+    document
+    .getElementById('categories-render')
+    .innerHTML =
+    state.categories.map((cat,index)=>`
+
+    <div class="row" style="
+    background:#1e293b;
+    border-radius:18px;
+    padding:14px;
+    ">
+
+        <span style="
+        text-transform:uppercase;
+        font-size:13px;
+        font-weight:700;
+        ">
+            ${cat}
+        </span>
+
+        <button
+        onclick="removeCategory(${index})"
+        style="
+        border:none;
+        background:none;
+        color:#ef4444;
+        font-size:18px;
+        "
+        >
+            <i class="fas fa-trash"></i>
+        </button>
+
+    </div>
+
+    `).join('');
+
+}
+
+function removeCategory(index){
+
+    state.categories.splice(index,1);
+
+    saveAll();
+
+    renderAll();
+
+}
+
+function renderCategorySelect(){
+
+    document
+    .getElementById('product-category')
+    .innerHTML =
+    state.categories.map(cat=>`
+
+    <option value="${cat}">
+        ${cat}
+    </option>
+
+    `).join('');
+
+}
+
+function addProduct(){
+
+    const name =
+    document
+    .getElementById('product-name')
+    .value;
+
+    const price =
+    parseFloat(
+        document.getElementById('product-price').value
+    );
+
+    const category =
+    document
+    .getElementById('product-category')
+    .value;
+
+    if(!name || isNaN(price)){
+
+        toast('Datos incompletos');
+
+        return;
+
+    }
+
+    state.products.push({
+
+        id:Date.now(),
+
+        name,
+
+        price,
+
+        category
+
+    });
+
+    saveAll();
+
+    renderAll();
+
+    toast('Producto agregado');
+
+}
+
+function renderProducts(){
+
+    document
+    .getElementById('products-render')
+    .innerHTML =
+    state.products.map((product,index)=>`
+
+    <div class="card">
+
+        <div class="row">
+
+            <div>
+
+                <div
+                style="
+                font-size:14px;
+                font-weight:700;
+                text-transform:uppercase;
+                "
+                >
+                    ${product.name}
+                </div>
+
+                <div class="small" style="margin-top:6px;">
+                    ${product.category} • $${product.price}
+                </div>
+
+            </div>
+
+            <button
+            onclick="removeProduct(${index})"
+            style="
+            border:none;
+            background:none;
+            color:#ef4444;
+            font-size:18px;
+            "
+            >
+                <i class="fas fa-trash"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+    `).join('');
+
+}
+
+function removeProduct(index){
+
+    state.products.splice(index,1);
+
+    saveAll();
+
+    renderAll();
+
+}
+
+function renderSales(){
+
+    const total =
+    state.sales.reduce(
+        (a,b)=>a+b.total,
+        0
+    );
+
+    document
+    .getElementById('corte-total')
+    .innerText=`$${total}`;
+
+    document
+    .getElementById('tickets-count')
+    .innerText=
+    state.sales.length;
+
+    const avg =
+    state.sales.length
+    ? (
+        total /
+        state.sales.length
+    ).toFixed(1)
+    : 0;
+
+    document
+    .getElementById('average-ticket')
+    .innerText=`$${avg}`;
+
+    document
+    .getElementById('sales-render')
+    .innerHTML =
+    state.sales.map((sale,index)=>`
+
+    <div style="
+    background:#1e293b;
+    border-radius:24px;
+    padding:16px;
+    ">
+
+        <div class="row">
+
+            <div
+            style="
+            font-weight:800;
+            "
+            >
+                Venta ${index+1}
+            </div>
+
+            <div
+            style="
+            color:#10b981;
+            font-weight:800;
+            "
+            >
+                $${sale.total}
+            </div>
+
+        </div>
+
+        <div
+        style="
+        margin-top:12px;
+        display:flex;
+        flex-direction:column;
+        gap:8px;
+        "
+        >
+
+            ${sale.items.map(item=>`
+
+            <div class="row" style="font-size:12px;">
+
+                <div>
+
+                    ${item.name}
+
+                    ${
+                        item.beer
+                        ? `
+                        <div style="
+                        color:#10b981;
+                        font-size:9px;
+                        margin-top:2px;
+                        ">
+                            ${item.beer} • ${item.rim}
+                        </div>
+                        `
+                        : ''
+                    }
+
+                </div>
+
+                <div>
+                    $${item.price}
+                </div>
+
+            </div>
+
+            `).join('')}
+
+        </div>
+
+    </div>
+
+    `).join('');
+
+}
+
+function resetSales(){
+
+    if(confirm('¿Eliminar corte?')){
+
+        state.sales=[];
+
+        saveAll();
+
+        renderSales();
+
+    }
+
+}
+
+function toast(text){
+
+    const div =
+    document.createElement('div');
+
+    div.style.cssText=`
+    position:fixed;
+    top:100px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ef4444;
+    color:white;
+    padding:16px 24px;
+    border-radius:20px;
+    z-index:999999;
+    font-weight:800;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    `;
+
+    div.innerText=text;
+
+    document.body.appendChild(div);
+
+    setTimeout(()=>{
+        div.remove();
+    },2000);
+
+}
+
+document
+.getElementById('date-now')
+.innerText=
+new Date().toLocaleDateString(
+'es-MX',
+{
+    weekday:'long',
+    day:'numeric',
+    month:'short'
+}
+);
+
+renderAll();
+
+</script>
+
+</body>
+</html>
